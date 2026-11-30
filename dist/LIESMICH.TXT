@@ -1,4 +1,4 @@
-GeoWorks 1.x Test 1.1 - Systeminformation und SDK-Vorfuehrung
+GeoWorks 1.x Test 1.2 - Systeminformation und SDK-Vorfuehrung
 ==============================================================
 fuer GeoWorks Ensemble 1.2 (Kernel 1.28, deutsch)
 

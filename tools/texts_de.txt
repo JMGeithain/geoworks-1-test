@@ -272,7 +272,7 @@ i_pad = Malfläche: mit gedrückter Maustaste zeichnen
 i_nokey = noch keine Taste gedrückt
 
 [lines info_text]
-1 GeoWorks 1.x Test – Version 1.1
+1 GeoWorks 1.x Test – Version 1.2
 0 Systeminformation und Vorführung für GeoWorks Ensemble 1.2 (Kernel 1.28).
 2
 0 Geschrieben in 8086-Assembler (NASM) mit dem SDK pcgeos-1-sdk-v2

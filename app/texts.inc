@@ -262,7 +262,7 @@ i_held: db 0xd0,' gedr',0x9f,'ckt',0
 i_pad: db 'Malfl',0x8a,'che: mit gedr',0x9f,'ckter Maustaste zeichnen',0
 i_nokey: db 'noch keine Taste gedr',0x9f,'ckt',0
 info_text:
- db 1,'GeoWorks 1.x Test ',0xd0,' Version 1.1',0
+ db 1,'GeoWorks 1.x Test ',0xd0,' Version 1.2',0
  db 0,'Systeminformation und Vorf',0x9f,'hrung f',0x9f,'r GeoWorks Ensemble 1.2 (Kernel 1.28).',0
  db 2,0
  db 0,'Geschrieben in 8086-Assembler (NASM) mit dem SDK pcgeos-1-sdk-v2',0
