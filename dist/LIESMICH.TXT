@@ -44,7 +44,8 @@ MENUE DATEI
   Bericht speichern      -> GEOWORKS\DOCUMENT\GWTEST.TXT (ASCII)
   In Zwischenablage      -> zum Einfuegen in GeoWrite (Tab vor den Werten)
   Drucken...             -> GeoWorks-Druckdialog, ganzer Bericht
-  Neu messen, Info, dazu Menue Hilfe
+  Neu messen, Info, dazu Menue Hilfe mit einem echten GeoWorks-Hilfefenster
+  (formatierter Text, Bildlaufleiste, Seite hoch/runter, Schliessen - wie GeoZeit)
 
 TASTEN
   1-9, 0 Seite  N/Leertaste/P blaettern  Pfeile oder +/- rollen  M messen

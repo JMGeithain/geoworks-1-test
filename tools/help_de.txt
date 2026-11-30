@@ -1,0 +1,59 @@
+# GeoWorks 1.x Test Hilfe -> echtes Hilfefenster (tools/gen_helptext.py, wie GeoZeit).
+# Zeilen: "H " Ueberschrift, "T " Text, "B " Aufzaehlung, "C " Fortsetzung
+# einer Aufzaehlung, "S " hervorgehobene Zeile, leere Zeile = Absatzende.
+# Das Textobjekt bricht die Zeilen selbst um.
+S Zum Blättern in dieser Hilfe…
+B Die Bildlaufleiste rechts benutzen oder die Knöpfe Seite hoch und Seite runter unten im Fenster.
+
+H ÜBERSICHT
+T GeoWorks 1.x Test liest aus, auf welchem Rechner oder Emulator GeoWorks läuft:
+T Prozessor, Speicher, Bildschirm, BIOS, DOS und die Einstellungen der GEOS.INI.
+T Es misst die Geschwindigkeit, zeigt alles auf zehn Seiten an, speichert, kopiert
+T und druckt den Bericht und führt dabei vor, was mit dem SDK pcgeos-1-sdk-v2
+T unter GeoWorks 1 möglich ist.
+
+H DIE SEITEN
+T Die Reiter oben anklicken, die Tasten 1 bis 9 und 0 drücken oder das Menü Seite benutzen.
+B 1 Übersicht – das Wichtigste auf einen Blick: Rechner oder Emulator,
+C Prozessor, Speicher, Grafik, Versionen, Datum.
+B 2 System – Prozessor (auch CPUID), Rechenkoprozessor, BIOS-Kennung,
+C Emulator, Laufwerke, Schnittstellen, Tastatur und DOS.
+B 3 Speicher – konventioneller Speicher, CMOS, Erweiterungsspeicher, XMS,
+C EMS und die Speicherverwaltung aus der GEOS.INI.
+B 4 Bildschirm – GEOS-Bildschirmtreiber, VESA-BIOS, Auflösung und Farbtiefe.
+B 5 GEOS – Version, KERNEL.EXE, Verzeichnis, Oberfläche und die Geräte aus der GEOS.INI.
+B 6 Leistung – misst Rechen-, Grafik-, Speicher- und Dateitempo mit Animation.
+C Der Geschwindigkeitsindex vergleicht mit einem IBM PC/XT (8088, 4,77 MHz) = 1,0.
+B 7 Grafik – 16 Farben, RGB-Verläufe, Formen, Füllmuster, Schriften und
+C Schriftstile, Bitmaps mit 1, 4 und 24 Bit.
+B 8 Eingabe – zeigt die Codes der gedrückten Tasten und die Mauskoordinaten.
+C In der Malfläche mit gedrückter Maustaste zeichnen.
+B 9 Schriften – alle Schriftdateien im Ordner FONT mit Name, Datei, Font-ID,
+C Art (Bitmap mit Größen, Outline oder Drucker) und einem Muster in der Schrift selbst.
+B 0 Klang – Ton A, Tonleiter, „Alle meine Entchen“ und ein Akkord über den
+C PC-Lautsprecher; die Instrumente Klavier, Orgel, Flöte und Xylophon
+C unterscheiden sich im Anschlag.
+
+H TASTEN
+B 1 bis 9, 0: Seite wählen. N oder Leertaste: nächste Seite, P: vorige Seite.
+B Pfeiltasten oder + und -: den Inhalt rollen, wenn er nicht ganz in das Fenster passt.
+B M: neu messen. S: Bericht speichern. K: Bericht kopieren.
+B H oder ?: diese Hilfe. I: Info. Esc: zurück zur Übersicht.
+T Auf der Seite Eingabe werden alle Tasten angezeigt, dort wirken sie nicht als Befehl.
+
+H MENÜ DATEI
+B Bericht speichern – schreibt DOCUMENT\GWTEST.TXT als reinen ASCII-Text.
+B In Zwischenablage kopieren – der ganze Bericht als Text; in GeoWrite oder im
+C Notizblock mit Bearbeiten / Einfügen einsetzen.
+B Drucken… – der ganze Bericht über den GeoWorks-Druckdialog, auch mit dem PDF-Druckertreiber.
+B Neu messen – Geschwindigkeit, Grafik, Speicher und Datei neu messen.
+B Info – Version, SDK und Lizenz.
+
+H GUT ZU WISSEN
+B Die Werte stammen aus BIOS, DOS, VESA-BIOS, XMS- und EMS-Treiber und der GEOS.INI.
+B Emulatoren wie DOSBox, Basebox, 86Box oder QEMU erkennt das Programm an ihrer Kennung im BIOS.
+B GeoWorks 1 hat noch keine Sound-Bibliothek: das Programm steuert den
+C PC-Lautsprecher selbst, mit nur einer Stimme. Darum erklingt der Akkord
+C als schnelles Arpeggio.
+B Die Schriftenliste liest die Köpfe der .FNT-Dateien; jede Schrift wird mit
+C ihrer eigenen Font-ID gezeichnet.

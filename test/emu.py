@@ -243,6 +243,7 @@ class Geos:
         elif o == 150: self.setreg(UC_X86_REG_BX, 0x3333)
         elif o == 169:
             self.pc_msgs.append(ax)
+            self.obj_msgs = getattr(self, 'obj_msgs', []) + [(ax, R(UC_X86_REG_BX), R(UC_X86_REG_SI), R(UC_X86_REG_DI))]
             if ax == 0x2063: self.setreg(UC_X86_REG_BP, 0x77)
             if ax == 0x6016:
                 self.setreg(UC_X86_REG_AX, 36); self.setreg(UC_X86_REG_CX, 36); self.setreg(UC_X86_REG_DX, 36); self.setreg(UC_X86_REG_BP, 36)

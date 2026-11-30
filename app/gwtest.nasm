@@ -201,7 +201,7 @@
 %define NPAGES    10
 %define PG_FONTS  8
 %define PG_KLANG  9
-%define PG_HELP   10
+%define PG_HELP   10        ; (no longer a page: the help is a real window)
 %define PG_INFO   11
 %define PC_CHUNK  0x40      ; PrintControl chunk in resource 3 (postbuild.pl)
 %define MRF_PROCESSED 0x8000
@@ -530,11 +530,6 @@ paint:
  call draw_sound
  jmp .foot
 .p10:
- cmp ax,PG_HELP
- jne .p9
- mov si,help_text
- call draw_lines
- jmp .foot
 .p9:
  cmp ax,PG_INFO
  jne .rep
@@ -1221,9 +1216,38 @@ goto_page:
  call set_page
  retf
 menu_help:
- mov ax,PG_HELP
- call set_page
+ call help_open
  retf
+
+; the real help window (dialog in the menu Hilfe, made by tools/postbuild.pl
+; as in GeoZeit): open it with 0x4197 (MSG_GEN_INTERACTION_INITIATE)
+%define UI_RES    3         ; interface block
+%define HELP_DLG  0x7a      ; chunk of the dialog (checked by postbuild.pl)
+help_open:
+ push ax
+ push bx
+ push cx
+ push dx
+ push si
+ push di
+ push bp
+ mov bx,UI_RES
+ KCALL 150                        ; GeodeGetResourceHandle -> BX
+ mov si,HELP_DLG
+ mov ax,0x4197
+ xor cx,cx
+ xor dx,dx
+ xor bp,bp
+ xor di,di                        ; send
+ KCALL 169                        ; ObjMessage
+ pop bp
+ pop di
+ pop si
+ pop dx
+ pop cx
+ pop bx
+ pop ax
+ ret
 menu_info:
  mov ax,PG_INFO
  call set_page
@@ -1358,8 +1382,7 @@ kbd_char:
  call do_copy
  jmp vis_ret
 .help:
- mov ax,PG_HELP
- call set_page
+ call help_open
  jmp vis_ret
 .info:
  mov ax,PG_INFO

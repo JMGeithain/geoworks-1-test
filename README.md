@@ -35,6 +35,12 @@ Anleitung: [`dist/LIESMICH.TXT`](dist/LIESMICH.TXT).
 Weitere Tasten: N/P blättern, Pfeile oder +/- rollen, M messen, S speichern,
 K kopieren, H/? Hilfe, I Info, Esc Übersicht. Alle Anzeigen in Berkeley.
 
+Die Hilfe ist ein echtes GeoWorks-Hilfefenster wie in GeoZeit: ein Dialog im
+Menü Hilfe mit formatiertem Text (GenTextDisplay mit Zeichen- und Absatzläufen,
+Berkeley), Bildlaufleiste und den Knöpfen Seite hoch, Seite runter und
+Schließen. Der Text steht in `tools/help_de.txt`; `tools/gen_helptext.py`
+macht daraus Text und Formatläufe.
+
 ## Erkenntnisse über GeoWorks 1
 
 - **Eigene Vis-Klasse mit Mausgriff** (wie im Kindermaler): siehe
@@ -59,9 +65,9 @@ SDK=/pfad/zu/pcgeos-1-sdk-v2 ./build.sh test   # + Emulatortest (Python, unicorn
 | Ordner | Inhalt |
 |---|---|
 | `app/` | Programm (NASM): `gwtest.nasm`, Erkennung, Bericht, Seiten, `fonts.inc`, `sound.inc` |
-| `tools/` | Texte (`texts_de.txt`), Nachbearbeitung der GEO-Datei (Menüs, Druckobjekt, Vis-Klasse) |
+| `tools/` | Texte (`texts_de.txt`), Hilfetext (`help_de.txt`), Nachbearbeitung der GEO-Datei (Menüs, Druckobjekt, Vis-Klasse) |
 | `icon/` | Programmsymbol GTS1ICON.PCX und Monikers |
-| `test/` | Emulator mit Ersatz für Kernel- und UI-Aufrufe, 74 Prüfungen |
+| `test/` | Emulator mit Ersatz für Kernel- und UI-Aufrufe, 79 Prüfungen |
 | `dist/` | fertige `GWTEST.GEO` |
 
 Lizenz: MIT.

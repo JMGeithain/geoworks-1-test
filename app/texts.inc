@@ -261,40 +261,6 @@ i_drags: db 'Ziehen (DRAG)',0
 i_held: db 0xd0,' gedr',0x9f,'ckt',0
 i_pad: db 'Malfl',0x8a,'che: mit gedr',0x9f,'ckter Maustaste zeichnen',0
 i_nokey: db 'noch keine Taste gedr',0x9f,'ckt',0
-help_text:
- db 1,'Hilfe zu GeoWorks 1.x Test',0
- db 0,'Das Programm liest aus, auf welchem Rechner oder Emulator GeoWorks l',0x8a,'uft,',0
- db 0,'und f',0x9f,'hrt vor, was mit dem SDK pcgeos-1-sdk-v2 unter GeoWorks 1 m',0x9a,'glich ist.',0
- db 2,0
- db 1,'Seiten',0
- db 3,'1 ',0x86,'bersicht ',0xd0,' das Wichtigste auf einen Blick',0
- db 3,'2 System ',0xd0,' Prozessor, BIOS, Emulator, Schnittstellen, DOS',0
- db 3,'3 Speicher ',0xd0,' konventionell, CMOS, XMS, EMS, GEOS-Speichertreiber',0
- db 3,'4 Bildschirm ',0xd0,' GEOS-Treiber, VESA-BIOS, Aufl',0x9a,'sung, Farbtiefe',0
- db 3,'5 GEOS ',0xd0,' Version, Verzeichnis, Oberfl',0x8a,'che, Ger',0x8a,'te aus GEOS.INI',0
- db 3,'6 Leistung ',0xd0,' Rechen-, Grafik-, Speicher- und Dateitempo',0
- db 3,'7 Grafik ',0xd0,' Farben, RGB, Formen, Muster, Schriften, Bitmaps',0
- db 3,'8 Eingabe ',0xd0,' Tastencodes, Mauskoordinaten, Malfl',0x8a,'che',0
- db 3,'9 Schriften ',0xd0,' alle Schriftdateien im Ordner FONT, jede mit einem Muster',0
- db 3,'0 Klang ',0xd0,' T',0x9a,'ne, Tonleiter, Lied und Akkord ',0x9f,'ber den PC-Lautsprecher',0
- db 2,0
- db 1,'Tasten',0
- db 3,'1 bis 9, 0: Seite w',0x8a,'hlen    N / Leertaste: n',0x8a,'chste Seite    P: vorige Seite',0
- db 3,'Pfeiltasten oder + / -: rollen    M: neu messen',0
- db 3,'S: Bericht speichern    K: Bericht kopieren    H oder ?: Hilfe    I: Info',0
- db 3,'Esc: zur',0x9f,'ck zur ',0x86,'bersicht',0
- db 2,0
- db 1,'Men',0x9f,' Datei',0
- db 3,'Bericht speichern ',0xd0,' schreibt DOCUMENT\GWTEST.TXT (reiner ASCII-Text)',0
- db 3,'In Zwischenablage kopieren ',0xd0,' zum Einf',0x9f,'gen in GeoWrite oder den Notizblock',0
- db 3,'Drucken ',0xc9,' ',0xd0,' der ganze Bericht ',0x9f,'ber den GeoWorks-Druckdialog',0
- db 3,'Neu messen ',0xd0,' Geschwindigkeit, Grafik, Speicher und Datei neu messen',0
- db 2,0
- db 1,'Hinweise',0
- db 0,'Die Werte stammen aus BIOS, DOS, VESA-BIOS, XMS-/EMS-Treiber und GEOS.INI.',0
- db 0,'Emulatoren werden an ihrer Kennung im BIOS erkannt. Der Geschwindigkeits-',0
- db 0,'index vergleicht mit einem IBM PC/XT (8088, 4,77 MHz) = 1,0.',0
- db 0xff
 info_text:
  db 1,'GeoWorks 1.x Test ',0xd0,' Version 1.1',0
  db 0,'Systeminformation und Vorf',0x9f,'hrung f',0x9f,'r GeoWorks Ensemble 1.2 (Kernel 1.28).',0
