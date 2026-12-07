@@ -91,7 +91,7 @@ check(fl[4][3] == 1 and fl[1][3] == 1 and fl[2][3] == 0, 'Outline- und Bitmapsch
 check(g.enums == 1 and not g.dirs, 'FileEnum einmal, Verzeichnis zurückgesetzt')
 check(val[(4, 'Schriften (Ordner FONT)')] == '5 Schriftdateien', 'Seite GEOS: Zahl der Schriften')
 check(val[(9, 'Klänge der Oberfläche ([ui] sound)')] == 'true', 'Seite Klang: [ui] sound aus GEOS.INI')
-for p in [x for x in range(12) if x != 10]:
+for p in range(10):
     g.setv(V['PAGE'], p); g.setv(V['SCR'], 0)
     g.canvas.paste((1, 2, 3), (0, 0, 640, 460))
     g.texts = []
@@ -99,7 +99,7 @@ for p in [x for x in range(12) if x != 10]:
     g.canvas.save(os.path.join(OUT, 'seite%d.png' % p))
     if p == 8: t8 = list(g.texts)
     if p == 9: t9 = list(g.texts)
-check(True, 'Alle Seiten gezeichnet (10 Reiter und Info)')
+check(True, 'Alle 10 Seiten gezeichnet')
 for t in ('Schriften', 'Klang', 'Berkeley', 'BERKELEY.FNT', '514 (0202h)', 'Bitmap 9/10/12/14/18', 'Outline (Nimbus)', 'Drucker 12', 'ÄÖÜ äöü ß 0123'):
     check(t in t8, 'Seite Schriften zeigt "%s"' % t)
 for t in ('Ton A (440 Hz)', 'Alle meine Entchen', 'Xylophon', 'Instrument: Klavier – einen Knopf der oberen Reihe anklicken'):
@@ -147,13 +147,30 @@ check(g.w(seg, L_SNDRUN) == 0, 'Klang beendet')
 # the real help window (as in GeoZeit)
 for how in ('h', '?', 'menu'):
     g.obj_msgs = []
-    if how == 'menu': g.call('menu_help', far=True)
+    if how == 'menu': g.call('help_open')
     else: g.call('kbd_char', far=True, cx=ord(how), dx=0)
     check((0x4197, 0x3333, 0x7a, 0) in g.obj_msgs, 'Hilfe (%s): Hilfefenster wird geöffnet (0x4197 an Chunk 7Ah)' % how)
+# the info window (as in the BeispielApp 2.4)
+for how in ('i', 'menu'):
+    g.obj_msgs = []
+    if how == 'menu': g.call('menu_info', far=True)
+    else: g.call('kbd_char', far=True, cx=ord(how), dx=0)
+    check((0x4197, 0x3333, 0x82, 0) in g.obj_msgs, 'Info (%s): Info-Fenster wird geöffnet (0x4197 an Chunk 82h)' % how)
+g.texts = []
+g.canvas.paste((1, 2, 3), (0, 0, 640, 460))
+g.call('info_exposed', far=True, cx=0x55)
+g.canvas.crop((0, 0, 328, 246)).save(os.path.join(OUT, 'info.png'))
+ti = list(g.texts)
+check((0x11, 0, 72, 72) in g.bitmaps, 'Info-Fenster: JME-Logo 72 x 72')
+for t in ('GeoWorks 1.x Test', 'Version 1.2', 'Systeminformation und Vorführung des SDK', '2026 © by Möllerjaner',
+          'Johannes Möller, Syhra', 'Lizenz: MIT'):
+    check(t in ti, 'Info-Fenster zeigt "%s"' % t)
 geo = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'out', 'GWTEST.GEO'), 'rb').read()
 ht = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'out', 'help_txt.bin'), 'rb').read()
+check('Info über GeoWorks 1.x Test'.encode('mac_roman') in geo, 'GWTEST.GEO enthält das Info-Fenster')
 check(b'Hilfe zu GeoWorks 1.x Test' in geo and ht[:-1] in geo and b'Seite runter' in geo,
       'GWTEST.GEO enthält Hilfefenster, Hilfetext (%d Zeichen) und Knöpfe' % len(ht))
+check(b'\x01\x00\x00\x00\x00\xfeSchlie\xa7en\x00' in geo and b'\x00\xfeOK\x00' in geo, 'Hilfe: Schließen mit Esc (Moniker-Byte FEh), Info: OK mit Esc')
 check('GeoWorks 1.x Test – Hilfe'.encode('mac_roman') in ht and 'Alle meine Entchen'.encode('mac_roman') in ht, 'Hilfetext: Titel und Seiten')
 g.call('kbd_char', far=True, cx=ord('9'), dx=0)
 check(g.v(V['PAGE']) == 8, 'Taste 9 -> Schriften')

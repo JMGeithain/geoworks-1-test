@@ -33,9 +33,15 @@
 %define FX_SAMPLE 462
 
 s_fontdir: db 'FONT',0
+%ifdef LANG_EN
+s_fcount:  db 'Installed fonts: ',0
+s_fsys:    db 'System font: ',0
+s_fout:    db ' ',0xe1,' Font driver: ',0
+%else
 s_fcount:  db 'Installierte Schriften: ',0
 s_fsys:    db 'Systemschrift: ',0
 s_fout:    db ' ',0xe1,' Font-Treiber: ',0
+%endif
 s_paren:   db ' (',0
 s_hparen:  db 'h)',0
 

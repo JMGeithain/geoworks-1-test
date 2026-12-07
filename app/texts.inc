@@ -261,16 +261,3 @@ i_drags: db 'Ziehen (DRAG)',0
 i_held: db 0xd0,' gedr',0x9f,'ckt',0
 i_pad: db 'Malfl',0x8a,'che: mit gedr',0x9f,'ckter Maustaste zeichnen',0
 i_nokey: db 'noch keine Taste gedr',0x9f,'ckt',0
-info_text:
- db 1,'GeoWorks 1.x Test ',0xd0,' Version 1.2',0
- db 0,'Systeminformation und Vorf',0x9f,'hrung f',0x9f,'r GeoWorks Ensemble 1.2 (Kernel 1.28).',0
- db 2,0
- db 0,'Geschrieben in 8086-Assembler (NASM) mit dem SDK pcgeos-1-sdk-v2',0
- db 0,'(github.com/dnesbitt142/pcgeos-1-sdk-v2) und den Erweiterungen aus',0
- db 0,'Schnecke, GeoLosung, GeoMaler und dem PDF-Betrachter:',0
- db 3,'Men',0x9f,'s, Programmsymbol, Druckdialog, Zwischenablage, GEOS.INI, Dateien',0
- db 3,'FileEnum und Schriftk',0x9a,'pfe, PC-Lautsprecher ',0x9f,'ber die Nachrichten-Warteschlange',0
- db 2,0
- db 0,'Programmsymbol: Bildschirm mit Farbbalken (GTS1ICON.PCX).',0
- db 0,'Lizenz: MIT.',0
- db 0xff

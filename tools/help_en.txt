@@ -1,0 +1,58 @@
+# GeoWorks 1.x Test help, English -> real help window (tools/gen_helptext.py, as GeoZeit).
+# Lines: "H " heading, "T " text, "B " bullet, "C " continuation of a bullet,
+# "S " highlighted line, empty line = end of paragraph.
+# The text object wraps the lines itself.
+S To scroll through this help…
+B Use the scroll bar on the right or the buttons Page up and Page down at the bottom of the window. Close or Esc closes the help.
+
+H OVERVIEW
+T GeoWorks 1.x Test finds out which computer or emulator GeoWorks runs on:
+T processor, memory, display, BIOS, DOS and the settings in GEOS.INI.
+T It measures the speed, shows everything on ten pages, saves, copies and
+T prints the report and shows what the SDK pcgeos-1-sdk-v2 can do under
+T GeoWorks 1.
+
+H THE PAGES
+T Click the tabs at the top, press the keys 1 to 9 and 0 or use the Page menu.
+B 1 Overview – the most important facts at a glance: computer or emulator,
+C processor, memory, graphics, versions, date.
+B 2 System – processor (also CPUID), math coprocessor, BIOS identification,
+C emulator, drives, ports, keyboard and DOS.
+B 3 Memory – conventional memory, CMOS, extended memory, XMS, EMS and the
+C memory management from GEOS.INI.
+B 4 Display – GEOS video driver, VESA BIOS, resolution and colour depth.
+B 5 GEOS – version, KERNEL.EXE, directory, user interface and the devices from GEOS.INI.
+B 6 Speed – measures processor, graphics, memory and file speed with an animation.
+C The speed index compares with an IBM PC/XT (8088, 4.77 MHz) = 1.0.
+B 7 Graphics – 16 colours, RGB gradients, shapes, fill patterns, fonts and
+C styles, bitmaps with 1, 4 and 24 bits.
+B 8 Input – shows the codes of the keys pressed and the mouse coordinates.
+C Draw in the drawing area with the mouse button held down.
+B 9 Fonts – all font files in the FONT folder with name, file, font ID,
+C kind (bitmap with sizes, outline or printer) and a sample in the font itself.
+B 0 Sound – tone A, a scale, “Twinkle, Twinkle, Little Star” and a chord
+C through the PC speaker; the instruments piano, organ, flute and xylophone
+C differ in their touch.
+
+H KEYS
+B 1 to 9, 0: choose a page. N or space: next page, P: previous page.
+B Arrow keys or + and -: scroll the contents if they do not fit into the window.
+B M: measure again. S: save the report. C: copy the report.
+B H or ?: this help. I: About GeoWorks 1.x Test. Esc: back to the overview.
+T On the Input page every key is shown there and does not act as a command.
+
+H THE FILE MENU
+B Save report – writes DOCUMENT\GWTEST.TXT as plain ASCII text.
+B Copy to clipboard – the whole report as text; paste it into GeoWrite or
+C the Notepad with Edit / Paste.
+B Print… – the whole report through the GeoWorks print dialog, also with the PDF printer driver.
+B Measure again – measure speed, graphics, memory and file again.
+B About GeoWorks 1.x Test – version, author, SDK and licence. OK, Enter or Esc closes the window.
+
+H GOOD TO KNOW
+B The values come from the BIOS, DOS, the VESA BIOS, the XMS and EMS drivers and GEOS.INI.
+B The program recognizes emulators such as DOSBox, Basebox, 86Box or QEMU by their BIOS identification.
+B GeoWorks 1 has no sound library yet: the program drives the PC speaker
+C itself, with one voice only. That is why the chord sounds as a fast arpeggio.
+B The font list reads the headers of the .FNT files; every font is drawn with
+C its own font ID.

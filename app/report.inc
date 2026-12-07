@@ -135,7 +135,7 @@ v_dec1:                           ; AX = value * 10 -> "x,y"
  push dx
  xor dx,dx
  call v_nt
- mov al,','
+ mov al,DEC_SEP
  call v_c
  pop ax
  add al,'0'
@@ -220,7 +220,7 @@ v_nt:                             ; DX:AX unsigned, with thousands dots
  div bl
  or ah,ah
  jnz .o
- mov al,'.'
+ mov al,THOU_SEP
  call v_c
  jmp .o
 .e:
@@ -541,6 +541,18 @@ v_datetime:
  call v_c
  call v_sp
 .nd:
+%ifdef LANG_EN
+ mov al,[es:H_MD+1]               ; month/day/year
+ xor ah,ah
+ call v_n2
+ mov al,'/'
+ call v_c
+ mov al,[es:H_MD]
+ xor ah,ah
+ call v_n2
+ mov al,'/'
+ call v_c
+%else
  mov al,[es:H_MD]                 ; day
  xor ah,ah
  call v_n2
@@ -551,6 +563,7 @@ v_datetime:
  call v_n2
  mov al,'.'
  call v_c
+%endif
  mov ax,[es:H_YEAR]
  call v_n
  mov al,','

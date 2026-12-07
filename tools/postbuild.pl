@@ -70,12 +70,25 @@ my $mkview=sub {my $sib=shift; my $v=base(75,sibling=>$sib); $v.="\0" x (71-leng
 my $check=object_block(3,{$primary_h=>[$primary,3],$title_h=>[text_moniker($title),2],$view_h=>[$mkview->([$primary_h|1,SAME_BLOCK]),7]},6);
 die "interface block differs from the SDK build - layout assumption broken\n" unless $check eq $res[3]{data};
 
+# ---- language: GWLANG=en builds the English version GWTESTEN.GEO with its
+# own permanent name and token, so that it can stand beside the German one ----
+my $EN=($ENV{GWLANG}||'de') eq 'en';
+my $gname=$g->{name};
+if ($EN) { $title.=' EN'; $gname='gwtesten'; substr($token,0,4)='GWTE'; }
+my %T=$EN ? (save=>'Save report',copy=>'Copy to clipboard',meas=>'Measure again',info=>'About GeoWorks 1.x Test',
+             page=>'Page',help=>'Help',helpt=>'Help for GeoWorks 1.x Test',up=>'Page up',dn=>'Page down',close=>'Close',
+             pages=>[['Overview',0],['System',1],['Memory',0],['Display',0],['GEOS',0],['Speed',1],['Graphics',0],['Input',0],['Fonts',0],['Sound',0]],
+             copymn=>0,helpmn=>0,pagemn=>0)
+          : (save=>'Bericht speichern',copy=>'In Zwischenablage kopieren',meas=>'Neu messen',info=>"Info \x9fber GeoWorks 1.x Test",
+             page=>'Seite',help=>'Hilfe',helpt=>'Hilfe zu GeoWorks 1.x Test',up=>'Seite hoch',dn=>'Seite runter',close=>"Schlie\xa7en",
+             pages=>[["\x86bersicht",0],['System',1],['Speicher',2],['Bildschirm',0],['GEOS',0],['Leistung',0],['Grafik',0],['Eingabe',0],['Schriften',0],['Klang',0]],
+             copymn=>3,helpmn=>0,pagemn=>0);
+
 # ---- chunk handles (must match PC_CHUNK in gwtest.nasm) ----
 # GEOS 1 character set: 0x86 = U-umlaut, 0x9a = o-umlaut, 0x8a = a-umlaut
-my @fitems=(['Bericht speichern',0x0c00,0],['In Zwischenablage kopieren',0x0c01,3],
-            ['Neu messen',0x0c05,0],['Info',0x0c03,0]);
-my @pages=(["\x86bersicht",0],['System',1],['Speicher',2],['Bildschirm',0],
-           ['GEOS',0],['Leistung',0],['Grafik',0],['Eingabe',0],['Schriften',0],['Klang',0]);
+my @fitems=([$T{save},0x0c00,0],[$T{copy},0x0c01,$T{copymn}],
+            [$T{meas},0x0c05,0],[$T{info},0x0c03,0]);
+my @pages=@{$T{pages}};
 my $next=0x2a; my $alloc=sub {my $hh=$next; $next+=2; $hh};
 my ($fm,$fm_m,$fm_hints)=($alloc->(),$alloc->(),$alloc->());
 my @fh=map {[$alloc->(),$alloc->()]} @fitems;
@@ -106,7 +119,7 @@ $chunks{$pc_h}=[$pc,3]; $chunks{$pc_hints}=[pack('v8',0x4005,4,0x4047,4,0x4006,4
 $chunks{$pc_x}=["\0",2];
 # Seite
 $chunks{$sm}=[base(80,sibling=>[$hm,SAME_BLOCK],child=>[$ph[0][0],SAME_BLOCK],moniker=>$sm_m,hints=>$sm_hints).pack('C',2),3];
-$chunks{$sm_m}=[moniker('Seite',0),2]; $chunks{$sm_hints}=[pack('vv',0x4005,4),2];
+$chunks{$sm_m}=[moniker($T{page},$T{pagemn}),2]; $chunks{$sm_hints}=[pack('vv',0x4005,4),2];
 for my $i (0..$#pages) {
   my ($label,$mn)=@{$pages[$i]}; my ($th,$mh)=@{$ph[$i]};
   my $sib=$i<$#pages ? [$ph[$i+1][0],SAME_BLOCK] : [$sm|1,SAME_BLOCK];
@@ -114,8 +127,9 @@ for my $i (0..$#pages) {
   $chunks{$mh}=[moniker((($i+1)%10).' '.$label,0),2];
 }
 # Hilfe
-$chunks{$hm}=[base(80,sibling=>[$primary_h|1,SAME_BLOCK],child=>[$ht,SAME_BLOCK],moniker=>$hm_m,hints=>$hm_hints).pack('C',2),3];
-$chunks{$hm_m}=[moniker('Hilfe',0),2]; $chunks{$hm_hints}=[pack('vv',0x4005,4),2];
+my %I=map {$_=>$alloc->()} qw(grp dlg dlgm dlgh view bar barh ok okm okh);
+$chunks{$hm}=[base(80,sibling=>[$I{grp},SAME_BLOCK],child=>[$ht,SAME_BLOCK],moniker=>$hm_m,hints=>$hm_hints).pack('C',2),3];
+$chunks{$hm_m}=[moniker($T{help},$T{helpmn}),2]; $chunks{$hm_hints}=[pack('vv',0x4005,4),2];
 # "Hilfe zu GeoWorks 1.x Test": a dialog in the menu (opens by itself), as in
 # GeoZeit, built like the help of "Nacht der Amateure": GenTextDisplay with
 # formatted text (tools/help_de.txt -> tools/gen_helptext.py), buttons
@@ -123,9 +137,9 @@ $chunks{$hm_m}=[moniker('Hilfe',0),2]; $chunks{$hm_hints}=[pack('vv',0x4005,4),2
 # The keys H, ? and F1 open it with 0x4197 (HELP_DLG in gwtest.nasm).
 die "help dialog chunk moved: update HELP_DLG\n" unless $ht==0x7a;
 my %H=map {$_=>$alloc->()} qw(dlgh text texth txt crun cel prun pel bar barh up upm dn dnm cl clm);
-system('python3','tools/gen_helptext.py',sprintf('%x',$H{cel}),sprintf('%x',$H{pel}))==0 or die "gen_helptext failed\n";
+system('python3','tools/gen_helptext.py',sprintf('%x',$H{cel}),sprintf('%x',$H{pel}),$EN?'en':'de')==0 or die "gen_helptext failed\n";
 $chunks{$ht}=[base(80,sibling=>[$hm|1,SAME_BLOCK],child=>[$H{text},SAME_BLOCK],moniker=>$ht_m,hints=>$H{dlgh}).pack('C',0x42),3];
-$chunks{$ht_m}=[moniker('Hilfe zu GeoWorks 1.x Test',0),2];
+$chunks{$ht_m}=[moniker($T{helpt},0),2];
 $chunks{$H{dlgh}}=[pack('v8',0x4041,0x10,0x10c7,0x1081,0,0,0x8300,0x8300),2];
 $chunks{$H{text}}=[base(85,sibling=>[$H{bar},SAME_BLOCK],hints=>$H{texth}).pack('v10',$H{txt},$H{crun},$H{prun},0,0,0x00c2,0xffff,0,0x01c0,16).pack('CC',0x22,0xc2),3];
 $chunks{$H{texth}}=[pack('v4',0x4200,8,0x600f,0),2];
@@ -133,11 +147,30 @@ $chunks{$H{$_}}=[slurp("out/help_$_.bin"),2] for qw(txt crun cel prun pel);
 $chunks{$H{bar}}=[base(80,sibling=>[$ht|1,SAME_BLOCK],child=>[$H{up},SAME_BLOCK],hints=>$H{barh}).pack('C',0x82),3];
 $chunks{$H{barh}}=[pack('vv',0x4042,4),2];
 $chunks{$H{up}}=[base(68,sibling=>[$H{dn},SAME_BLOCK],moniker=>$H{upm}).pack('vvv',$H{text},SAME_BLOCK,0x226b),3];
-$chunks{$H{upm}}=[moniker('Seite hoch',0xff),2];
+$chunks{$H{upm}}=[moniker($T{up},0xff),2];
 $chunks{$H{dn}}=[base(68,sibling=>[$H{cl},SAME_BLOCK],moniker=>$H{dnm}).pack('vvv',$H{text},SAME_BLOCK,0x226c),3];
-$chunks{$H{dnm}}=[moniker('Seite runter',0xff),2];
+$chunks{$H{dnm}}=[moniker($T{dn},0xff),2];
 $chunks{$H{cl}}=[base(68,sibling=>[$H{bar}|1,SAME_BLOCK],moniker=>$H{clm},states=>0xc080).pack('vvv',0,0,0),3];
-$chunks{$H{clm}}=[moniker("Schlie\xa7en",0xff),2];
+# moniker byte 0xFE = cancel button: ESC closes the help (as the OK of the info window)
+$chunks{$H{clm}}=[moniker($T{close},0xfe),2];
+# "Info ueber GeoWorks 1.x Test" as in the BeispielApp 2.4: GenSummons in an
+# invisible group (0x0C), a GenView of fixed size (output = our process, which
+# draws name, version, JME logo and copyright centred: info.inc) and a reply
+# bar with OK (default, state 0x80 closes; moniker byte 0xFE = cancel button,
+# so ESC closes it, as the resource editor sets it). INFO_DLG in info.inc.
+die "info dialog chunk moved: update INFO_DLG\n" unless $I{dlg}==0x82;
+$chunks{$I{grp}}=[base(80,sibling=>[$primary_h|1,SAME_BLOCK],child=>[$I{dlg},SAME_BLOCK]).pack('C',0x0c),3];
+$chunks{$I{dlg}}=[base(84,sibling=>[$I{grp}|1,SAME_BLOCK],child=>[$I{view},SAME_BLOCK],moniker=>$I{dlgm},hints=>$I{dlgh}).pack('C12',0x62,(0)x10,0x80),3];
+$chunks{$I{dlgm}}=[moniker($T{info},0xff),2];
+$chunks{$I{dlgh}}=[pack('v4',0x401d,4,0x402a,4),2];
+my ($iw,$ih)=(320,238);   # INFO_W, INFO_H in info.inc
+$chunks{$I{view}}=[$mkview->([$I{bar},SAME_BLOCK]),7];
+{ my $v=$chunks{$I{view}}[0]; set16(\$v,$_->[0],$_->[1]) for [0x32,$iw],[0x34,$ih],[0x36,$iw],[0x38,$ih]; $chunks{$I{view}}[0]=$v; }
+$chunks{$I{bar}}=[base(80,sibling=>[$I{dlg}|1,SAME_BLOCK],child=>[$I{ok},SAME_BLOCK],hints=>$I{barh}).pack('C',0x02),3];
+$chunks{$I{barh}}=[pack('vv',0x4042,4),2];
+$chunks{$I{ok}}=[base(68,sibling=>[$I{bar}|1,SAME_BLOCK],moniker=>$I{okm},accel=>0x0f1b,hints=>$I{okh},states=>0xc080).pack('vvv',0,0,0),7];
+$chunks{$I{okm}}=[moniker('OK',0xfe),2];
+$chunks{$I{okh}}=[pack('vv',0x4003,4),2];
 # view grows with the window (hints 0x4015/0x4014)
 { my $v=$chunks{$view_h}[0]; unless ($ENV{NOGROW}) { set16(\$v,0x36,10000); set16(\$v,0x38,10000); set16(\$v,0x18,$vh); }
   set16(\$v,0x42,0x22); set16(\$v,0x44,0x100b);   # output: our Vis object (chunk 22h, resource 11)
@@ -166,7 +199,7 @@ die "Vis object must be resource 11\n" unless @res==11;
 { my $ob=object_block(11,{0x22=>[$inst,3]},2);
   my $fp=unpack('v',substr($ob,0x20,2)); substr($ob,$fp+1,1)=pack('C',3);   # object_block marks 22h as data
   push @res,{data=>$ob,flags=>0x41a,relocations=>[[0x23,0,0]]}; }
-my $new=build_geode(name=>$g->{name},extension=>$g->{extension},long_name=>$title,token=>$token,
+my $new=build_geode(name=>$gname,extension=>$g->{extension},long_name=>$title,token=>$token,
   attributes=>$g->{attributes},file_type=>1,release=>$g->{release},protocol=>$g->{protocol},
   kernel_protocol=>$g->{kernel_protocol},udata_size=>4096,   # stack: Vis messages nest deeper (SDK: 2048)
   resources=>\@res,

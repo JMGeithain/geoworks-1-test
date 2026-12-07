@@ -44,7 +44,9 @@ MENUE DATEI
   Bericht speichern      -> GEOWORKS\DOCUMENT\GWTEST.TXT (ASCII)
   In Zwischenablage      -> zum Einfuegen in GeoWrite (Tab vor den Werten)
   Drucken...             -> GeoWorks-Druckdialog, ganzer Bericht
-  Neu messen, Info, dazu Menue Hilfe mit einem echten GeoWorks-Hilfefenster
+  Neu messen, Info ueber GeoWorks 1.x Test (Fenster wie in der BeispielApp:
+  Name, Version, JME-Logo, Copyright - zentriert; OK, Enter oder ESC
+  schliessen), dazu Menue Hilfe mit einem echten GeoWorks-Hilfefenster
   (formatierter Text, Bildlaufleiste, Seite hoch/runter, Schliessen - wie GeoZeit)
 
 TASTEN
@@ -62,3 +64,8 @@ ENTWICKLUNG
   Schnecke, GeoLosung (Zwischenablage), GeoMaler und PDF-Betrachter
   (Menues, Druckdialog). Texte: tools/texts_de.txt, Symbol: icon/.
   Bauen:  SDK=/pfad/zu/pcgeos-1-sdk-v2 ./build.sh       (Test: ./build.sh test)
+
+ENGLISCHE AUSGABE
+  GWTESTEN.GEO ("GeoWorks 1.x Test EN", eigener Name und Token, kann neben
+  GWTEST.GEO in WORLD liegen). Bauen: GWLANG=en ./build.sh, beide: ./build.sh all.
+  Englische Texte: tools/texts_en.txt, tools/help_en.txt; Anleitung README.TXT.

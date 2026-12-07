@@ -30,20 +30,36 @@ instr_names: dw k_i0,k_i1,k_i2,k_i3
 ; note (0-7 = C4..C5, +80h = tied to the next one), length in ticks; FFh end
 song_a:     db 5,60, 0xff
 song_scale: db 0,15, 1,15, 2,15, 3,15, 4,15, 5,15, 6,15, 7,30, 0xff
+%ifdef LANG_EN
+; Twinkle, Twinkle, Little Star, a quarter = 14 ticks
+song_duck:  db 0,14, 0,14, 4,14, 4,14, 5,14, 5,14, 4,28
+            db 3,14, 3,14, 2,14, 2,14, 1,14, 1,14, 0,28
+            db 4,14, 4,14, 3,14, 3,14, 2,14, 2,14, 1,28
+            db 4,14, 4,14, 3,14, 3,14, 2,14, 2,14, 1,28
+            db 0,14, 0,14, 4,14, 4,14, 5,14, 5,14, 4,28
+            db 3,14, 3,14, 2,14, 2,14, 1,14, 1,14, 0,28, 0xff
+%else
 ; Alle meine Entchen (folk song), an eighth = 7 ticks
 song_duck:  db 0,14, 1,14, 2,14, 3,14, 4,28, 4,28
             db 5,14, 5,14, 5,14, 5,14, 4,56
             db 5,14, 5,14, 5,14, 5,14, 4,56
             db 3,14, 3,14, 3,14, 3,14, 2,28, 2,28
             db 1,14, 1,14, 1,14, 1,14, 0,56, 0xff
+%endif
 ; C major chord: one voice only, so C-E-G as a fast arpeggio for 1.5 s
 song_chord: times 10 db 0x80,3, 0x82,3, 0x84,3
             db 0xff
 song_stop:  db 0xff
 s_kdash:    db ' ',0xd0,' ',0
+%ifdef LANG_EN
+s_kplaying: db 'Playing: ',0
+s_kready:   db 'Instrument: ',0
+s_kready2:  db ' ',0xd0,' click a button in the upper row',0
+%else
 s_kplaying: db 'Spielt: ',0
 s_kready:   db 'Instrument: ',0
 s_kready2:  db ' ',0xd0,' einen Knopf der oberen Reihe anklicken',0
+%endif
 
 ; ----------------------------------------------------------------------
 ; speaker

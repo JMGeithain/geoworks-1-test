@@ -3,7 +3,7 @@
 # einer Aufzaehlung, "S " hervorgehobene Zeile, leere Zeile = Absatzende.
 # Das Textobjekt bricht die Zeilen selbst um.
 S Zum Blättern in dieser Hilfe…
-B Die Bildlaufleiste rechts benutzen oder die Knöpfe Seite hoch und Seite runter unten im Fenster.
+B Die Bildlaufleiste rechts benutzen oder die Knöpfe Seite hoch und Seite runter unten im Fenster. Schließen oder Esc schließt die Hilfe.
 
 H ÜBERSICHT
 T GeoWorks 1.x Test liest aus, auf welchem Rechner oder Emulator GeoWorks läuft:
@@ -38,7 +38,7 @@ H TASTEN
 B 1 bis 9, 0: Seite wählen. N oder Leertaste: nächste Seite, P: vorige Seite.
 B Pfeiltasten oder + und -: den Inhalt rollen, wenn er nicht ganz in das Fenster passt.
 B M: neu messen. S: Bericht speichern. K: Bericht kopieren.
-B H oder ?: diese Hilfe. I: Info. Esc: zurück zur Übersicht.
+B H oder ?: diese Hilfe. I: Info über GeoWorks 1.x Test. Esc: zurück zur Übersicht.
 T Auf der Seite Eingabe werden alle Tasten angezeigt, dort wirken sie nicht als Befehl.
 
 H MENÜ DATEI
@@ -47,7 +47,7 @@ B In Zwischenablage kopieren – der ganze Bericht als Text; in GeoWrite oder im
 C Notizblock mit Bearbeiten / Einfügen einsetzen.
 B Drucken… – der ganze Bericht über den GeoWorks-Druckdialog, auch mit dem PDF-Druckertreiber.
 B Neu messen – Geschwindigkeit, Grafik, Speicher und Datei neu messen.
-B Info – Version, SDK und Lizenz.
+B Info über GeoWorks 1.x Test – Version, Autor, SDK und Lizenz. OK, Enter oder Esc schließt das Fenster.
 
 H GUT ZU WISSEN
 B Die Werte stammen aus BIOS, DOS, VESA-BIOS, XMS- und EMS-Treiber und der GEOS.INI.
