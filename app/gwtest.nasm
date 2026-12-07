@@ -8,6 +8,16 @@
 ; Die Seiten 0-5 sind ein "Bericht" aus Zeilen (Bezeichnung, Wert), der auch
 ; gespeichert (DOCUMENT\GWTEST.TXT), kopiert und gedruckt werden kann.
 %include "ensemble12.inc"
+%include "lang.inc"                ; written by build.sh: LANG_EN for the English version
+%ifdef LANG_EN
+%define DEC_SEP  '.'
+%define THOU_SEP ','
+%define KEY_COPY 'c'
+%else
+%define DEC_SEP  ','
+%define THOU_SEP '.'
+%define KEY_COPY 'k'
+%endif
 %define PROCESS_CLASS 0x40
 ; Own Vis class (subclass of VisContentClass, UI export A3h, as KIDSDRAW):
 ; postbuild.pl places its class record at DGROUP 0x100 from the table
@@ -202,7 +212,7 @@
 %define PG_FONTS  8
 %define PG_KLANG  9
 %define PG_HELP   10        ; (no longer a page: the help is a real window)
-%define PG_INFO   11
+%define PG_INFO   11        ; (no longer a page: Info is a real window, info.inc)
 %define PC_CHUNK  0x40      ; PrintControl chunk in resource 3 (postbuild.pl)
 %define MRF_PROCESSED 0x8000
 
@@ -230,7 +240,7 @@ G1_METHOD 0x0c00, menu_save
 G1_METHOD 0x0c01, menu_copy
 G1_METHOD 0x0c02, menu_print
 G1_METHOD 0x0c03, menu_info
-G1_METHOD 0x0c04, menu_help
+G1_METHOD 0x0049, info_exposed
 G1_METHOD 0x0c05, menu_measure
 G1_METHOD 0x0c06, snd_step
 G1_METHOD 0x0259, print_docname
@@ -530,13 +540,6 @@ paint:
  call draw_sound
  jmp .foot
 .p10:
-.p9:
- cmp ax,PG_INFO
- jne .rep
- mov si,info_text
- call draw_lines
- call draw_info_icon
- jmp .foot
 .rep:
  call draw_report_page
  cmp word [V_PAGE],5
@@ -1215,9 +1218,6 @@ page_9:
 goto_page:
  call set_page
  retf
-menu_help:
- call help_open
- retf
 
 ; the real help window (dialog in the menu Hilfe, made by tools/postbuild.pl
 ; as in GeoZeit): open it with 0x4197 (MSG_GEN_INTERACTION_INITIATE)
@@ -1249,8 +1249,7 @@ help_open:
  pop ax
  ret
 menu_info:
- mov ax,PG_INFO
- call set_page
+ call info_open
  retf
 
 set_page:
@@ -1321,7 +1320,7 @@ kbd_char:
  je .meas
  cmp al,'s'
  je .save
- cmp al,'k'
+ cmp al,KEY_COPY
  je .copy
  cmp al,'h'
  je .help
@@ -1385,8 +1384,7 @@ kbd_char:
  call help_open
  jmp vis_ret
 .info:
- mov ax,PG_INFO
- call set_page
+ call info_open
  jmp vis_ret
 .esc:
  xor ax,ax
@@ -1585,6 +1583,7 @@ show_msg:
 %include "output.inc"
 %include "fonts.inc"
 %include "sound.inc"
+%include "info.inc"
 %include "g1clip.inc"
 %include "texts.inc"
 %include "icon.inc"

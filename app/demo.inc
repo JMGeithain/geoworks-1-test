@@ -405,13 +405,6 @@ draw_bmp24:
  pop bx
  ret
 
-; info page: the large icon on the right
-draw_info_icon:
- mov ax,[V_VW]
- sub ax,90
- mov bx,ROW_Y+4
- call draw_icon_at
- ret
 
 ; ======================================================================
 ; page "Eingabe"

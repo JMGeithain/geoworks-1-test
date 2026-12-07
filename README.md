@@ -14,8 +14,13 @@ dem SDK möglich ist. Die FreeGEOS-Ausgabe ist
 
 ## Installation
 
-`dist/GWTEST.GEO` nach `GEOWORKS\WORLD` kopieren und GeoWorks neu starten.
-Anleitung: [`dist/LIESMICH.TXT`](dist/LIESMICH.TXT).
+`dist/GWTEST.GEO` (deutsch) und/oder `dist/GWTESTEN.GEO` (englisch, „GeoWorks 1.x Test EN“)
+nach `GEOWORKS\WORLD` kopieren und GeoWorks neu starten. Beide können nebeneinander
+liegen (eigener Programmname und eigenes Kürzel). Anleitung:
+[`dist/LIESMICH.TXT`](dist/LIESMICH.TXT), englisch [`dist/README.TXT`](dist/README.TXT).
+
+**English:** `dist/GWTESTEN.GEO` is the English version – texts, menus, help and
+about window in English, numbers as 1,234.5, dates as mm/dd/yyyy, key C copies.
 
 ## Seiten
 
@@ -41,6 +46,12 @@ Berkeley), Bildlaufleiste und den Knöpfen Seite hoch, Seite runter und
 Schließen. Der Text steht in `tools/help_de.txt`; `tools/gen_helptext.py`
 macht daraus Text und Formatläufe.
 
+„Info über GeoWorks 1.x Test“ ist das Info-Fenster der BeispielApp (wie unter
+FreeGEOS): eine GenSummons mit einer kleinen Ansicht, in die das Programm Name,
+Version, JME-Logo und Copyright zentriert zeichnet (`app/info.inc`); OK, Enter
+oder Esc schließen es. Das Hilfefenster schließt ebenfalls mit Esc
+(Moniker-Byte FEh am Knopf Schließen).
+
 ## Erkenntnisse über GeoWorks 1
 
 - **Eigene Vis-Klasse mit Mausgriff** (wie im Kindermaler): siehe
@@ -60,14 +71,16 @@ macht daraus Text und Formatläufe.
 ```
 SDK=/pfad/zu/pcgeos-1-sdk-v2 ./build.sh        # -> out/GWTEST.GEO
 SDK=/pfad/zu/pcgeos-1-sdk-v2 ./build.sh test   # + Emulatortest (Python, unicorn, pillow)
+SDK=/pfad/zu/pcgeos-1-sdk-v2 GWLANG=en ./build.sh test   # englisch -> out/GWTESTEN.GEO
+SDK=/pfad/zu/pcgeos-1-sdk-v2 ./build.sh all    # beide mit allen Tests
 ```
 
 | Ordner | Inhalt |
 |---|---|
 | `app/` | Programm (NASM): `gwtest.nasm`, Erkennung, Bericht, Seiten, `fonts.inc`, `sound.inc` |
-| `tools/` | Texte (`texts_de.txt`), Hilfetext (`help_de.txt`), Nachbearbeitung der GEO-Datei (Menüs, Druckobjekt, Vis-Klasse) |
+| `tools/` | Texte (`texts_de.txt`, `texts_en.txt`), Hilfetext (`help_de.txt`, `help_en.txt`), Nachbearbeitung der GEO-Datei (Menüs, Druckobjekt, Vis-Klasse) |
 | `icon/` | Programmsymbol GTS1ICON.PCX und Monikers |
-| `test/` | Emulator mit Ersatz für Kernel- und UI-Aufrufe, 79 Prüfungen |
-| `dist/` | fertige `GWTEST.GEO` |
+| `test/` | Emulator mit Ersatz für Kernel- und UI-Aufrufe, 90 + 36 Prüfungen (deutsch + englisch) |
+| `dist/` | fertige `GWTEST.GEO` und `GWTESTEN.GEO` |
 
 Lizenz: MIT.
