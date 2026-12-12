@@ -1345,7 +1345,7 @@ kbd_char:
  mov ax,[V_SCR]
  inc ax
  cmp ax,[V_NROW]
- jae .done
+ ja .done
  mov [V_SCR],ax
  call repaint
  jmp vis_ret
