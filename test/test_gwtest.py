@@ -107,7 +107,7 @@ seg = g.v(V['LSEG'])
 g.wr(seg, L_NFONT, 106)
 g.call('repaint')
 last_start = g.v(V['NROW'])
-check(last_start == 106 - ((460 - (18 + 6 + (40 + 40))) // 22),
+check(last_start == 106 - ((460 - (18 + 6 + (40 + 20 + 1 + 10 + 40))) // 22),
       'Schriften: Scrollgrenze ist letzter gültiger Listenanfang')
 g.setv(V['SCR'], last_start)
 g.call('repaint')
