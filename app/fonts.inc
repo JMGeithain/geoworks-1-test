@@ -517,11 +517,11 @@ draw_fonts:
  jg .h3
  xor ax,ax
 .h3:
- inc ax
+ ; V_NROW is the greatest legal first row (not a row count).
+ ; For 106 fonts and e.g. 15 visible rows this is 91.
  mov [V_NROW],ax
  cmp [V_SCR],ax
- jb .h4
- dec ax
+ jbe .h4
  mov [V_SCR],ax
 .h4:
  mov si,[V_SCR]                   ; font index
