@@ -100,6 +100,20 @@ for p in range(10):
     if p == 8: t8 = list(g.texts)
     if p == 9: t9 = list(g.texts)
 check(True, 'Alle 10 Seiten gezeichnet')
+# Font list scrolling: the first-row limit is font_count - visible_rows.
+# Exercise it with 106 installed font records, as in the reported setup.
+g.setv(V['PAGE'], 8); g.setv(V['SCR'], 0)
+seg = g.v(V['LSEG'])
+g.wr(seg, L_NFONT, 106)
+g.call('repaint')
+last_start = g.w(V['NROW'])
+check(last_start == 106 - ((460 - (18 + 6 + (40 + 40))) // 22),
+      'Schriften: Scrollgrenze ist letzter gültiger Listenanfang')
+g.setv(V['SCR'], last_start)
+g.call('repaint')
+check(g.w(V['SCR']) == last_start,
+      'Schriften: bis zur letzten Schriftposition scrollen, ohne zurückzuspringen')
+
 for t in ('Schriften', 'Klang', 'Berkeley', 'BERKELEY.FNT', '514 (0202h)', 'Bitmap 9/10/12/14/18', 'Outline (Nimbus)', 'Drucker 12', 'ÄÖÜ äöü ß 0123'):
     check(t in t8, 'Seite Schriften zeigt "%s"' % t)
 for t in ('Ton A (440 Hz)', 'Alle meine Entchen', 'Xylophon', 'Instrument: Klavier – einen Knopf der oberen Reihe anklicken'):
