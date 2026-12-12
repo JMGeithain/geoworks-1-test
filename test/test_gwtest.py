@@ -104,7 +104,7 @@ check(True, 'Alle 10 Seiten gezeichnet')
 # Exercise it with 106 installed font records, as in the reported setup.
 g.setv(V['PAGE'], 8); g.setv(V['SCR'], 0)
 seg = g.v(V['LSEG'])
-g.wr(seg, L_NFONT, 106)
+g.setw(seg, L_NFONT, 106)
 g.call('repaint')
 last_start = g.v(V['NROW'])
 expected_start = 106 - ((g.v(V['VH']) - (18 + 6 + (40 + 20 + 1 + 10 + 40))) // 22)
