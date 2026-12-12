@@ -106,12 +106,12 @@ g.setv(V['PAGE'], 8); g.setv(V['SCR'], 0)
 seg = g.v(V['LSEG'])
 g.wr(seg, L_NFONT, 106)
 g.call('repaint')
-last_start = g.w(V['NROW'])
+last_start = g.v(V['NROW'])
 check(last_start == 106 - ((460 - (18 + 6 + (40 + 40))) // 22),
       'Schriften: Scrollgrenze ist letzter gültiger Listenanfang')
 g.setv(V['SCR'], last_start)
 g.call('repaint')
-check(g.w(V['SCR']) == last_start,
+check(g.v(V['SCR']) == last_start,
       'Schriften: bis zur letzten Schriftposition scrollen, ohne zurückzuspringen')
 
 for t in ('Schriften', 'Klang', 'Berkeley', 'BERKELEY.FNT', '514 (0202h)', 'Bitmap 9/10/12/14/18', 'Outline (Nimbus)', 'Drucker 12', 'ÄÖÜ äöü ß 0123'):
